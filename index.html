@@ -17,7 +17,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%231a1433'/><text x='32' y='42' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%23e879f9'>YO</text></svg>">
 </head>
@@ -29,11 +29,12 @@
       <a class="brand" href="#top">Yaroslav Ozerov</a>
       <nav class="nav" aria-label="Sections">
         <a href="#platform">Platform</a>
+        <a href="#platybus">Platybus</a>
         <a href="#experience">Experience</a>
         <a href="#stack">Stack</a>
-        <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
+      <!-- TODO: replace assets/Ozerov_CV.pdf with your current CV. -->
       <a class="btn btn-small" href="assets/Ozerov_CV.pdf" target="_blank" rel="noopener">CV&nbsp;<span aria-hidden="true">↗</span></a>
     </div>
   </header>
@@ -41,197 +42,309 @@
   <main id="main">
 
     <!-- ───────── Hero ───────── -->
-    <section class="hero wrap" id="top">
-      <div class="hero-main">
-        <p class="eyebrow">Data Engineer</p>
-        <h1>I build data platforms for <span class="hl">high-volume traffic</span>, from the first Kafka topic to the last dashboard.</h1>
-        <p class="lede">
-          3+ years in the cybersecurity domain at Servicepipe. I designed and built a lakehouse
-          that takes in 130&nbsp;TB of web traffic events a month and makes them queryable
-          15&nbsp;seconds later.
-        </p>
-        <div class="actions">
-          <a class="btn" href="assets/Ozerov_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
-          <a class="btn btn-ghost" href="mailto:oz.yaroslav@outlook.com">oz.yaroslav@outlook.com</a>
+    <section class="hero" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-main">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Data Engineer · Tbilisi, UTC+4</p>
+          <h1>I build data platforms for <span class="hl">high-volume traffic</span>, from the first Kafka topic to the last dashboard.</h1>
+          <p class="lede">
+            At Servicepipe, a DDoS mitigation provider, I own the architecture of the data platform
+            in a team of three data engineers. It takes in 130&nbsp;TB of web traffic events a month
+            and makes them queryable 15&nbsp;seconds later.
+          </p>
+          <div class="actions">
+            <a class="btn" href="assets/Ozerov_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+            <a class="btn btn-ghost" href="#platform">See the platform <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
-      </div>
 
-      <dl class="sheet" aria-label="Quick facts">
-        <div><dt>Role</dt><dd>Data Engineer</dd></div>
-        <div><dt>Based in</dt><dd>Tbilisi, Georgia</dd></div>
-        <div><dt>Time zone</dt><dd>UTC+4</dd></div>
-        <div><dt>Open to</dt><dd>Remote B2B contracts</dd></div>
-        <div><dt>Languages</dt><dd>English B2+, Russian native</dd></div>
-        <div><dt>Core stack</dt><dd>Kafka, Flink, Spark, Iceberg, ClickHouse</dd></div>
-      </dl>
+        <dl class="sheet" aria-label="Quick facts">
+          <div><dt>Role</dt><dd>Data Engineer, platform owner</dd></div>
+          <div><dt>Domain</dt><dd>Cybersecurity, web traffic</dd></div>
+          <div><dt>Based in</dt><dd>Tbilisi, Georgia · UTC+4</dd></div>
+          <div><dt>Open to</dt><dd>Remote data engineering roles</dd></div>
+          <div><dt>Languages</dt><dd>English B2, Russian native</dd></div>
+          <div><dt>Core stack</dt><dd>Kafka, Flink, Spark, Iceberg, ClickHouse, dbt</dd></div>
+        </dl>
+      </div>
     </section>
 
     <!-- ───────── Metrics ───────── -->
     <section class="wrap" aria-label="Key numbers">
       <ul class="metrics">
         <li><strong>130&nbsp;TB</strong><span>of events ingested per month</span></li>
-        <li><strong>5&nbsp;min&nbsp;→&nbsp;15&nbsp;s</strong><span>end-to-end data latency</span></li>
-        <li><strong>4&nbsp;teams</strong><span>on one source of truth</span></li>
-        <li><strong>3+&nbsp;years</strong><span>in data and analytics engineering</span></li>
+        <li class="metric-hl"><strong>5&nbsp;min&nbsp;→&nbsp;15&nbsp;s</strong><span>end-to-end data latency</span></li>
+        <li><strong>25&nbsp;users</strong><span>in four teams on one source of truth</span></li>
+        <li><strong>−80%</strong><span>ad-hoc query load on engineers</span></li>
       </ul>
     </section>
 
-    <!-- ───────── Platform ───────── -->
+    <!-- ───────── 01 Platform case study ───────── -->
     <section class="wrap block" id="platform">
       <header class="block-head">
         <p class="num">01</p>
         <h2>The platform I built</h2>
         <p class="block-note">
-          Lakehouse data platform at Servicepipe. I owned the architecture and system design
-          and built it hands-on, from scratch.
+          A lakehouse for web traffic events at Servicepipe, designed and built from scratch.
+          Engineering, analytics, support, and marketing all work from it.
         </p>
       </header>
 
-      <figure class="pipeline">
-        <ol class="stages">
-          <li class="stage">
-            <p class="stage-step">Sources</p>
-            <p class="stage-tech">Web traffic events</p>
-            <p class="stage-note">Raw request streams from the DDoS and bot protection network</p>
+      <figure class="flow" aria-label="Data flow through the platform">
+        <ol class="flow-nodes">
+          <li class="node">
+            <p class="node-step">Sources</p>
+            <p class="node-tech">Web traffic</p>
+            <p class="node-note">Request streams from the DDoS and bot protection network</p>
           </li>
-          <li class="stage">
-            <p class="stage-step">Ingest</p>
-            <p class="stage-tech">Kafka · Flink</p>
-            <p class="stage-note">Streaming jobs; latency cut from 5&nbsp;minutes to 15&nbsp;seconds</p>
+          <li class="node node-hot">
+            <p class="node-step">Ingest</p>
+            <p class="node-tech">Kafka · Flink</p>
+            <p class="node-note">Streaming ETL jobs writing straight to Iceberg</p>
           </li>
-          <li class="stage">
-            <p class="stage-step">Store</p>
-            <p class="stage-tech">Iceberg · SeaweedFS</p>
-            <p class="stage-note">Open table format on self-hosted S3-compatible storage</p>
+          <li class="node">
+            <p class="node-step">Store</p>
+            <p class="node-tech">Iceberg · SeaweedFS</p>
+            <p class="node-note">Open table format on self-hosted S3-compatible storage</p>
           </li>
-          <li class="stage">
-            <p class="stage-step">Transform</p>
-            <p class="stage-tech">Spark · dbt · Airflow</p>
-            <p class="stage-note">Aggregations and analytics-ready datasets, under data contracts</p>
+          <li class="node">
+            <p class="node-step">Transform</p>
+            <p class="node-tech">Spark · dbt · Airflow</p>
+            <p class="node-note">Data models and aggregates under data contracts</p>
           </li>
-          <li class="stage">
-            <p class="stage-step">Serve</p>
-            <p class="stage-tech">ClickHouse · Superset · Grafana</p>
-            <p class="stage-note">Role-based access for BI, analytics, and ML workloads</p>
+          <li class="node">
+            <p class="node-step">Serve</p>
+            <p class="node-tech">ClickHouse · BI</p>
+            <p class="node-note">Superset, Grafana, and ML workloads behind role-based access</p>
           </li>
         </ol>
-        <figcaption>
-          <span>Fig.&nbsp;1. Data flow through the platform. 130&nbsp;TB/month.</span>
-          <span>Used by engineering, analytics, support, and marketing.</span>
-        </figcaption>
+        <figcaption>Fig.&nbsp;1. Data flow, 130&nbsp;TB/month.</figcaption>
       </figure>
-    </section>
 
-    <!-- ───────── Experience ───────── -->
-    <section class="wrap block" id="experience">
-      <header class="block-head">
-        <p class="num">02</p>
-        <h2>Experience</h2>
-        <p class="block-note">
-          Servicepipe, a DDoS mitigation and bot protection provider. Sep&nbsp;2023 to present.
-        </p>
-      </header>
-
-      <div class="rows">
-        <article class="row">
-          <p class="row-meta">Sep 2024 — Present</p>
-          <div class="row-body">
-            <h3>Data Engineer</h3>
-            <ul>
-              <li>Owned the architecture and system design of a lakehouse data platform and built it from scratch on Kafka, Flink, Spark, Iceberg, and S3, with unified ingestion, transformation, and serving layers for 130&nbsp;TB/month of web traffic events.</li>
-              <li>Reduced end-to-end data latency from 5&nbsp;minutes to 15&nbsp;seconds by redesigning the ingestion pipeline as Kafka and Flink streaming jobs writing to Iceberg.</li>
-              <li>Migrated Iceberg object storage from MinIO to SeaweedFS after MinIO discontinued support for its community edition.</li>
-              <li>Made the platform the single source of truth for four teams (engineering, analytics, support, and marketing), serving analytics, BI, and machine learning workloads.</li>
-              <li>Implemented a unified data layer with role-based access control, and established data contracts and pipeline monitoring.</li>
-            </ul>
+      <div class="case">
+        <article class="card latency">
+          <p class="card-label">End-to-end latency</p>
+          <div class="bars" role="img" aria-label="Latency went from 300 seconds to 15 seconds">
+            <div class="bar-row">
+              <span class="bar-name">Before</span>
+              <span class="bar"><span class="bar-fill bar-before"></span></span>
+              <span class="bar-val">5&nbsp;min</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">After</span>
+              <span class="bar"><span class="bar-fill bar-after"></span></span>
+              <span class="bar-val bar-val-hl">15&nbsp;s</span>
+            </div>
           </div>
+          <p class="card-text">Ingestion redesigned as Kafka and Flink streaming jobs writing to Iceberg: 20&times; faster.</p>
         </article>
 
-        <article class="row">
-          <p class="row-meta">Sep 2023 — Sep 2024</p>
-          <div class="row-body">
-            <h3>Analytics Engineer</h3>
-            <ul>
-              <li>Designed a retrospective analysis service on ClickHouse that lets security analysts query and replay historical attack patterns in high-volume web traffic.</li>
-              <li>Built and maintained dbt models and Airflow DAGs that transform raw ClickHouse event streams into aggregated, analytics-ready datasets.</li>
-              <li>Built network traffic dashboards in Grafana and Apache Superset used by security and product teams.</li>
-              <li>Developed internal Python tooling and human-in-the-loop data aggregation services for the analyst team, reducing the ad-hoc query load on engineers.</li>
-            </ul>
-          </div>
+        <article class="card">
+          <p class="card-label">Storage migration</p>
+          <p class="card-big">150&nbsp;TB</p>
+          <p class="card-text">Moved Iceberg storage from MinIO to SeaweedFS with no downtime by cutting ingestion over to the new store, after MinIO dropped its community edition.</p>
+        </article>
+
+        <article class="card">
+          <p class="card-label">Self-serve access</p>
+          <p class="card-big">25&nbsp;users</p>
+          <p class="card-text">A unified data layer with role-based access control, so analytics, BI, and ML teams query the data without going through engineers.</p>
+        </article>
+
+        <article class="card">
+          <p class="card-label">Reliability</p>
+          <p class="card-big card-big-text">Data contracts</p>
+          <p class="card-text">Contracts between data producers and consumers, plus pipeline monitoring, keep four teams on the same numbers.</p>
         </article>
       </div>
     </section>
 
-    <!-- ───────── Stack ───────── -->
-    <section class="wrap block" id="stack">
+    <!-- ───────── 02 Platybus ───────── -->
+    <section class="wrap block" id="platybus">
+      <header class="block-head">
+        <p class="num">02</p>
+        <h2>Platybus <span class="tag">open source · pre-release</span></h2>
+        <p class="block-note">
+          A hub for small data platforms. Create a project, pick where its tables live, connect
+          sources, build models — from a cloud-console-style UI, the CLI, or plain YAML.
+        </p>
+      </header>
+
+      <div class="feature">
+        <figure class="arch" aria-label="Platybus architecture">
+          <div class="arch-layer">
+            <span class="arch-box">Web UI · React</span>
+            <span class="arch-box">CLI · Typer</span>
+            <span class="arch-box">REST API · FastAPI</span>
+          </div>
+          <div class="arch-link" aria-hidden="true"></div>
+          <div class="arch-layer">
+            <span class="arch-box arch-box-wide arch-box-hl">Hub of projects · scheduler · sandbox</span>
+          </div>
+          <div class="arch-link" aria-hidden="true"></div>
+          <div class="arch-layer arch-layer-3">
+            <span class="arch-box">Connectors<small>8 source types</small></span>
+            <span class="arch-box">ETL runner<small>4 load modes</small></span>
+            <span class="arch-box">Transform<small>dbt or SQL</small></span>
+          </div>
+          <div class="arch-link" aria-hidden="true"></div>
+          <div class="arch-layer">
+            <span class="arch-box arch-box-wide arch-box-core">DuckDB engine · every store attached as a catalog</span>
+          </div>
+          <div class="arch-link" aria-hidden="true"></div>
+          <div class="arch-layer arch-layer-4">
+            <span class="arch-box arch-box-store">DuckLake</span>
+            <span class="arch-box arch-box-store">Iceberg</span>
+            <span class="arch-box arch-box-store">PostgreSQL</span>
+            <span class="arch-box arch-box-store">DuckDB</span>
+          </div>
+          <figcaption>Fig.&nbsp;2. Platybus architecture.</figcaption>
+        </figure>
+
+        <div class="feature-body">
+          <ul class="feature-list">
+            <li><strong>Stores on demand.</strong> DuckLake, Apache Iceberg (REST catalog), PostgreSQL, or a DuckDB file; several per project, with cross-store queries, snapshots, and time travel.</li>
+            <li><strong>ETL as code.</strong> Sources by URL: PostgreSQL, MySQL, SQLite, ClickHouse, S3, GCS, HTTP, and files. Full, append, incremental, and merge loads on cron schedules.</li>
+            <li><strong>Models with dbt or plain SQL.</strong> dbt runs in a persistent worker against the project's stores; passwords never touch the disk.</li>
+            <li><strong>Plugin architecture.</strong> Stores, connectors, transform engines, and dashboards are plugins; design decisions are recorded as ADRs.</li>
+          </ul>
+
+          <ul class="stats">
+            <li><strong>~900</strong><span>unit and integration tests</span></li>
+            <li><strong>4</strong><span>store types</span></li>
+            <li><strong>8</strong><span>source connectors</span></li>
+          </ul>
+
+          <p class="feature-note">Designed by me and developed with AI coding agents under my review. Integration tests run against real containers: Iceberg REST, PostgreSQL, ClickHouse.</p>
+
+          <a class="btn btn-ghost" href="https://github.com/RobbyTheFish/platybus" target="_blank" rel="noopener">github.com/RobbyTheFish/platybus <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── 03 Experience ───────── -->
+    <section class="wrap block" id="experience">
       <header class="block-head">
         <p class="num">03</p>
+        <h2>Experience</h2>
+        <p class="block-note">Servicepipe, a DDoS mitigation and bot protection provider. Since 2022.</p>
+      </header>
+
+      <ol class="timeline">
+        <li class="tl-item tl-current">
+          <p class="tl-date">Sep 2024 — Present</p>
+          <h3>Data Engineer</h3>
+          <ul>
+            <li>Own the data platform end to end in a team of three data engineers: designed and built a lakehouse on Kafka, Flink, Spark, and Iceberg for 130&nbsp;TB/month of events.</li>
+            <li>Cut end-to-end latency from 5&nbsp;minutes to 15&nbsp;seconds with streaming ETL.</li>
+            <li>Designed the data model across ingestion, transformation, and serving layers; opened self-serve analytics to 25 users with role-based access.</li>
+            <li>Set up pipeline monitoring and data contracts; moved 150&nbsp;TB of storage from MinIO to SeaweedFS with no downtime.</li>
+          </ul>
+        </li>
+        <li class="tl-item">
+          <p class="tl-date">Sep 2023 — Sep 2024</p>
+          <h3>Analytics Engineer</h3>
+          <ul>
+            <li>Cut the ad-hoc query load on engineers by 80% by materializing and pre-aggregating the analysts' routine queries.</li>
+            <li>Built ELT pipelines in dbt and Airflow (12 DAGs) that model raw ClickHouse event streams into analytics-ready datasets.</li>
+            <li>Designed a retrospective analysis service on ClickHouse for replaying 8 weeks of attack traffic.</li>
+            <li>Built network traffic dashboards in Grafana and Apache Superset for security and product teams.</li>
+          </ul>
+        </li>
+        <!-- TODO: add your 2022 – Sep 2023 role at Servicepipe here, with its real title. -->
+      </ol>
+    </section>
+
+    <!-- ───────── 04 Stack ───────── -->
+    <section class="wrap block" id="stack">
+      <header class="block-head">
+        <p class="num">04</p>
         <h2>Stack</h2>
       </header>
 
-      <dl class="spec">
-        <div><dt>Languages</dt><dd>Python, SQL, Bash</dd></div>
-        <div><dt>Data &amp; streaming</dt><dd>Apache Spark (PySpark), Apache Flink, Apache Kafka, Apache NiFi, Apache Iceberg, dbt Core, DuckDB</dd></div>
-        <div><dt>Databases</dt><dd>ClickHouse, PostgreSQL</dd></div>
-        <div><dt>Orchestration &amp; BI</dt><dd>Apache Airflow, Dagster, Apache Superset, Grafana</dd></div>
-        <div><dt>Infrastructure</dt><dd>Docker, Google Cloud, S3 / MinIO, SeaweedFS, Loki</dd></div>
-        <div><dt>Backend</dt><dd>FastAPI, Celery, RabbitMQ</dd></div>
-        <div><dt>AI tooling</dt><dd>Agentic workflows, MCP server development, AI security</dd></div>
-      </dl>
+      <div class="stack">
+        <div class="stack-group">
+          <p class="stack-label">Streaming &amp; processing</p>
+          <ul class="chips">
+            <li class="chip chip-hl">Kafka</li><li class="chip chip-hl">Flink</li><li class="chip chip-hl">Spark</li>
+            <li class="chip">NiFi</li><li class="chip">dbt Core</li><li class="chip">DuckDB</li>
+          </ul>
+        </div>
+        <div class="stack-group">
+          <p class="stack-label">Storage</p>
+          <ul class="chips">
+            <li class="chip chip-hl">Iceberg</li><li class="chip chip-hl">ClickHouse</li><li class="chip">PostgreSQL</li>
+            <li class="chip">DuckLake</li><li class="chip">SeaweedFS</li><li class="chip">MinIO</li>
+          </ul>
+        </div>
+        <div class="stack-group">
+          <p class="stack-label">Orchestration &amp; BI</p>
+          <ul class="chips">
+            <li class="chip chip-hl">Airflow</li><li class="chip">Dagster</li><li class="chip">Superset</li><li class="chip">Grafana</li>
+          </ul>
+        </div>
+        <div class="stack-group">
+          <p class="stack-label">Languages</p>
+          <ul class="chips">
+            <li class="chip chip-hl">Python</li><li class="chip chip-hl">SQL</li><li class="chip">Bash</li>
+          </ul>
+        </div>
+        <div class="stack-group">
+          <p class="stack-label">Infrastructure</p>
+          <ul class="chips">
+            <li class="chip">Docker</li><li class="chip">Loki</li><li class="chip">RabbitMQ</li><li class="chip">FastAPI</li>
+            <li class="chip chip-dim">Google Cloud (coursework)</li>
+          </ul>
+        </div>
+        <div class="stack-group">
+          <p class="stack-label">AI tooling</p>
+          <ul class="chips">
+            <li class="chip">Coding agents</li><li class="chip">MCP servers</li><li class="chip">AI security</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <!-- ───────── Projects ───────── -->
+    <!-- ───────── 05 Other projects ───────── -->
     <section class="wrap block" id="projects">
       <header class="block-head">
-        <p class="num">04</p>
-        <h2>Side projects</h2>
+        <p class="num">05</p>
+        <h2>Other projects</h2>
         <p class="block-note">Work projects are under NDA. These are public.</p>
       </header>
 
-      <ul class="projects">
+      <ul class="tiles">
         <li>
-          <a href="https://github.com/RobbyTheFish/platybus" target="_blank" rel="noopener">
-            <span class="project-name">platybus</span>
-            <span class="project-desc">A compact, self-hosted data platform for personal use. Early stage: design docs so far.</span>
-            <span class="project-tag">In progress</span>
+          <a class="tile" href="https://github.com/RobbyTheFish/vault-moretech" target="_blank" rel="noopener">
+            <span class="tile-tag tile-tag-hl">Hackathon winner</span>
+            <span class="tile-name">vault-moretech <span aria-hidden="true">↗</span></span>
+            <span class="tile-desc">Secrets manager in the style of HashiCorp Vault: token-based auth, encrypted key-value storage, REST API. Won More.Tech.</span>
           </a>
         </li>
         <li>
-          <a href="https://github.com/RobbyTheFish/vault-moretech" target="_blank" rel="noopener">
-            <span class="project-name">vault-moretech</span>
-            <span class="project-desc">Secrets management service with token-based auth and encrypted key-value storage, exposed over a REST API. A lightweight HashiCorp Vault alternative that won the More.Tech hackathon.</span>
-            <span class="project-tag">Hackathon winner · Python</span>
+          <a class="tile" href="https://github.com/RobbyTheFish/tender-hack" target="_blank" rel="noopener">
+            <span class="tile-tag">Hackathon · Python</span>
+            <span class="tile-name">tender-hack <span aria-hidden="true">↗</span></span>
+            <span class="tile-desc">Team solution for the Tender Hack hackathon.</span>
           </a>
         </li>
         <li>
-          <a href="https://github.com/RobbyTheFish/tender-hack" target="_blank" rel="noopener">
-            <span class="project-name">tender-hack</span>
-            <span class="project-desc">Team solution for the Tender Hack hackathon.</span>
-            <span class="project-tag">Python</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/RobbyTheFish/brics-ctf-writeup" target="_blank" rel="noopener">
-            <span class="project-name">brics-ctf-writeup</span>
-            <span class="project-desc">Write-up of tasks solved at BRICS CTF.</span>
-            <span class="project-tag">Security</span>
+          <a class="tile" href="https://github.com/RobbyTheFish/brics-ctf-writeup" target="_blank" rel="noopener">
+            <span class="tile-tag">Security · CTF</span>
+            <span class="tile-name">brics-ctf-writeup <span aria-hidden="true">↗</span></span>
+            <span class="tile-desc">Write-up of tasks solved at BRICS CTF.</span>
           </a>
         </li>
       </ul>
     </section>
 
-    <!-- ───────── Contact ───────── -->
-    <section class="wrap block contact" id="contact">
-      <header class="block-head">
-        <p class="num">05</p>
-        <h2>Contact</h2>
-      </header>
-
-      <div class="contact-body">
-        <p class="contact-lede">
-          Open to remote data engineering roles on a B2B contract.
-          Email is the fastest way to reach me.
-        </p>
+    <!-- ───────── 06 Contact ───────── -->
+    <section class="wrap block" id="contact">
+      <div class="contact">
+        <p class="num">06 · Contact</p>
+        <h2 class="contact-title">Let's talk about your data platform.</h2>
+        <p class="contact-lede">Open to remote data engineering roles. Email is the fastest way to reach me.</p>
         <a class="contact-mail" href="mailto:oz.yaroslav@outlook.com">oz.yaroslav@outlook.com</a>
         <ul class="links">
           <li><a href="https://www.linkedin.com/in/prendsgarde" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
