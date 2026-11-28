@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <!-- Bump ?v= whenever style.css changes, so browsers drop the cached copy. -->
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%231a1433'/><text x='32' y='42' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%23e879f9'>YO</text></svg>">
 </head>
 <body>
@@ -165,11 +165,13 @@
     <section class="wrap block" id="platybus">
       <header class="block-head">
         <p class="num">02</p>
-        <h2>Platybus <span class="tag">open source · pre-release</span></h2>
+        <h2>Platybus <span class="tag">open source · v0.1.0 on PyPI</span></h2>
         <p class="block-note">
-          A hub for small data platforms. Create a project, pick where its tables live, connect
-          sources, build models — from a cloud-console-style UI, the CLI, or plain YAML.
+          A hub for small data platforms, released in November 2026. Create a project, pick where
+          its tables live, connect sources, build models — from a cloud-console-style UI, the CLI,
+          or plain YAML.
         </p>
+        <p class="install"><span aria-hidden="true">$</span> pip install "platybus[standard]"</p>
       </header>
 
       <div class="feature">
@@ -177,7 +179,7 @@
           <div class="arch-layer">
             <span class="arch-box">Web UI · React</span>
             <span class="arch-box">CLI · Typer</span>
-            <span class="arch-box">REST API · FastAPI</span>
+            <span class="arch-box">API · MCP server</span>
           </div>
           <div class="arch-link" aria-hidden="true"></div>
           <div class="arch-layer">
@@ -208,18 +210,24 @@
             <li><strong>Stores on demand.</strong> DuckLake, Apache Iceberg (REST catalog), PostgreSQL, or a DuckDB file; several per project, with cross-store queries, snapshots, and time travel.</li>
             <li><strong>ETL as code.</strong> Sources by URL: PostgreSQL, MySQL, SQLite, ClickHouse, S3, GCS, HTTP, and files. Full, append, incremental, and merge loads on cron schedules.</li>
             <li><strong>Models with dbt or plain SQL.</strong> dbt runs in a persistent worker against the project's stores; passwords never touch the disk.</li>
-            <li><strong>Plugin architecture.</strong> Stores, connectors, transform engines, and dashboards are plugins; design decisions are recorded as ADRs.</li>
+            <li><strong>AI assistant and MCP server.</strong> A chat in every project that browses the catalog, runs read-only SQL, and reads run logs; the same tools are open to any MCP client.</li>
+            <li><strong>Plugin architecture.</strong> Stores, connectors, transform engines, dashboards, and the assistant are plugins; design decisions are recorded as ADRs.</li>
           </ul>
 
           <ul class="stats">
-            <li><strong>~900</strong><span>unit and integration tests</span></li>
+            <li><strong>3&nbsp;s</strong><span>22 TPC-H queries on 8.7M rows, on a laptop</span></li>
+            <li><strong>850+</strong><span>unit tests, plus integration and e2e</span></li>
             <li><strong>4</strong><span>store types</span></li>
             <li><strong>8</strong><span>source connectors</span></li>
           </ul>
 
-          <p class="feature-note">Designed by me and developed with AI coding agents under my review. Integration tests run against real containers: Iceberg REST, PostgreSQL, ClickHouse.</p>
+          <p class="feature-note">Designed by me and developed with AI coding agents under my review. CI runs unit, web, and Playwright end-to-end tests on every push; integration tests run against real Iceberg REST, PostgreSQL, and ClickHouse containers.</p>
 
-          <a class="btn btn-ghost" href="https://github.com/RobbyTheFish/platybus" target="_blank" rel="noopener">github.com/RobbyTheFish/platybus <span aria-hidden="true">↗</span></a>
+          <div class="feature-links">
+            <a class="btn btn-ghost" href="https://github.com/RobbyTheFish/platybus" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="https://pypi.org/project/platybus/" target="_blank" rel="noopener">PyPI <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="https://github.com/RobbyTheFish/platybus/releases/tag/v0.1.0" target="_blank" rel="noopener">Release notes <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
 
